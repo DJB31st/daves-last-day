@@ -45,11 +45,11 @@ canvas{display:block;width:100%;background:var(--ink)}
 .frames figure{margin:0;background:var(--paper);padding:.6rem .6rem .8rem;box-shadow:4px 6px 0 rgba(36,26,46,.22)}
 .frames figcaption{padding-top:.5rem;line-height:1.4}
 ol.say{list-style:none;padding:0;margin:0}
-ol.say li{display:grid;grid-template-columns:minmax(7rem,12rem) 1fr;gap:.2rem 1rem;padding:.6rem 0;border-top:2px solid var(--kraft)}
+ol.say li{display:grid;grid-template-columns:auto minmax(7rem,10rem) 1fr;align-items:center;gap:.2rem 1rem;padding:.6rem 0;border-top:2px solid var(--kraft)}
 ol.say li:first-child{border:0}
 ol.say b{font:900 1.4rem/1.2 "Londrina Solid",Impact,sans-serif}
 ol.say .win b{color:#14705f}
-@media (max-width:560px){.bar,ol.say li{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{display:none}td{padding:.1rem 0}td:first-child{padding-top:.7rem}td+td{border:0}td:last-child{padding-bottom:.7rem}}
+@media (max-width:560px){.bar{grid-template-columns:1fr}ol.say li{grid-template-columns:auto 1fr}ol.say span{grid-column:1/-1}table,tbody,tr,td{display:block}thead{display:none}td{padding:.1rem 0}td:first-child{padding-top:.7rem}td+td{border:0}td:last-child{padding-bottom:.7rem}}
 </style>
 </head>
 <body>
@@ -96,11 +96,14 @@ ol.say .win b{color:#14705f}
   <h2>Teaching a computer to say "pierogi"</h2>
   <p>Speech software reads what you type, so some words have to be misspelled to come out right. Pierogi went the long way round.</p>
   <div class="sheet"><ol class="say">
-    <li><b>pjɛˈrɒɡi</b><span>For the first set of voices, spelled out in phonetic symbols.</span></li>
-    <li><b>pyeh-roggy</b><span>For the new voices, which are set up differently. A check of the sounds it would make showed "pie-ay-roggy".</span></li>
-    <li><b>pierroggy, pyerroggy, pyeroggy, peeyeroggy...</b><span>Eight more invented spellings. Three of them were pies.</span></li>
-    <li class="win"><b>pierogi</b><span>The correct spelling. It had known how to say it all along.</span></li>
+    <li><button data-p="old" aria-label="Play pjɛˈrɒɡi">Play</button><b style="font-family:system-ui,sans-serif;font-size:1.15rem">pjɛˈrɒɡi</b><span>The first set of voices, spelled out in phonetic symbols. Dave still thinks this one was best.</span></li>
+    <li><button data-p="pyehroggy" aria-label="Play pyeh-roggy">Play</button><b>pyeh-roggy</b><span>The new voices, first try. A check of the sounds it would make showed "pie-ay-roggy".</span></li>
+    <li><button data-p="peeyeroggy" aria-label="Play peeyeroggy">Play</button><b>peeyeroggy</b><span>Getting further away.</span></li>
+    <li><button data-p="pierroggy" aria-label="Play pierroggy">Play</button><b>pierroggy</b><span>Close, but sounds like a dog called Roggy.</span></li>
+    <li><button data-p="pyuhroggy" aria-label="Play pyuh-roggy">Play</button><b>pyuh-roggy</b><span>One of three that came out as pies.</span></li>
+    <li class="win"><button data-p="pierogi" aria-label="Play pierogi">Play</button><b>pierogi</b><span>The correct spelling, and the version in the cartoon. English style: "pier-oh-gee".</span></li>
   </ol></div>
+  <p>All six are the pierogi lady saying the same word. The last five are one voice reading different spellings. Five more spellings were tried and rejected without being recorded.</p>
   <p>Others that needed help: Kraków is typed as "Krackoff", MOT as "M. O. T.", and "Ooh" was over in a fifth of a second, so it is stretched by repeating a single vibration of the voice.</p>
 </section>
 
@@ -183,7 +186,8 @@ async function speak(c) {
 let talkTo = 0, flap = 0;
 CAST.forEach(c => { const b = el('button', c[1]); b.setAttribute('aria-pressed', c === pick); b.onclick = () => speak(c); $('#who').append(b); });
 $('#cap').textContent = 'Pick someone.';
-$('#old').onclick = () => { Sound.hush(); oldA.currentTime = 0; oldA.play(); };
+$('#old').onclick = () => { Sound.hush(); oldA.pause(); oldA = new Audio('old-dave.mp3'); oldA.play(); };
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { Sound.hush(); oldA.pause(); oldA = new Audio(`pierogi/${b.dataset.p}.mp3`); oldA.play(); });
 $('#new').onclick = async () => { oldA.pause(); await start(); Sound.voice('o1'); };
 
 const FR = [
