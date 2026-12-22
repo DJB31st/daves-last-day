@@ -183,8 +183,8 @@ async function play() {
 
 /* ---------- title and controls ---------- */
 const poke = () => { if (paused) pause(false); else if (skip) skip(); };
-$('#stage').addEventListener('click', e => { if (!e.target.closest('button') && !cv.onpointerdown) poke(); }); $('#panel').addEventListener('click', e => { if (!e.target.closest('button')) poke(); });
-addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button')) { e.preventDefault(); poke(); } if (/^[1-6]$/.test(e.key)) { const b = [...document.querySelectorAll($('#cal').hidden ? '#acts button' : '#doors button')][e.key - 1]; b && !b.disabled && b.click(); } });
+$('#stage').addEventListener('click', e => { if (!e.target.closest('button, a') && !cv.onpointerdown) poke(); }); $('#panel').addEventListener('click', e => { if (!e.target.closest('button')) poke(); });
+addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button, a')) { e.preventDefault(); poke(); } if (/^[1-6]$/.test(e.key)) { const b = [...document.querySelectorAll($('#cal').hidden ? '#acts button' : '#doors button')][e.key - 1]; b && !b.disabled && b.click(); } });
 function pause(p) { paused = p; Sound.pause(p); $('#pause').textContent = p ? 'Play' : 'Pause'; $('#pause').setAttribute('aria-pressed', p); }
 $('#how').onclick = () => { if (!$('#title')) pause(true); };      // opens in a new tab, so hold the story
 $('#pause').onclick = () => pause(!paused); let hushd = false; $('#mute').onclick = () => { hushd = !hushd; Sound.mute(hushd); $('#mute').textContent = hushd ? 'Unmute' : 'Mute'; $('#mute').setAttribute('aria-pressed', hushd); };
