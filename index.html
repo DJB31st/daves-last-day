@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dave's Last Day</title>
+<meta name="description" content="A choose-your-own Christmas cartoon about code, dumplings and bins.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 27l-2-8 6-9 9-3 9 3 6 9-2 8z' fill='%23f6e6c3'/%3E%3Cpath d='M9 9h14v3H9zM12 1h8v9h-8z' fill='%23241a2e'/%3E%3Ccircle cx='12' cy='19' r='2'/%3E%3Ccircle cx='20' cy='19' r='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#241a2e;--paper:#fff7e2;--kraft:#e9dcc4;--red:#d92f3d;--gold:#ffd04a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 1.35rem/1.35 "Londrina Solid",Impact,"Arial Narrow",sans-serif;letter-spacing:.01em;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;cursor:pointer}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#iris{position:absolute;inset:0;pointer-events:none}
+#iris::before,#iris::after{content:"";position:absolute;left:-2%;width:104%;height:54%;background:var(--red);transition:transform .45s cubic-bezier(.5,0,.2,1);clip-path:polygon(0 0,100% 0,100% 96%,92% 100%,83% 95%,74% 99%,62% 96%,51% 100%,40% 95%,29% 99%,17% 96%,8% 100%,0 96%)}
+#iris::before{top:-2%;transform:translateY(-102%)}
+#iris::after{bottom:-2%;transform:rotate(180deg) translateY(-102%)}
+#iris.shut::before{transform:none}#iris.shut::after{transform:rotate(180deg)}
+#card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;transform:rotate(-2deg) scale(.9);transition:opacity .15s,transform .25s cubic-bezier(.2,1.6,.4,1);padding:1rem}
+#card.on{opacity:1;transform:rotate(-2deg)}
+#card b{font-weight:900;font-size:clamp(2.2rem,7vw,5rem);line-height:1;text-wrap:balance}
+#card span{font-size:clamp(1.3rem,3vw,2rem)}
+#jobs{position:absolute;top:.8rem;left:.8rem;margin:0;background:var(--paper);color:var(--ink);padding:.35rem .8rem .45rem;line-height:1.05;font-size:1.05rem;box-shadow:3px 4px 0 rgba(0,0,0,.35);transform:rotate(-1.5deg);pointer-events:none}
+#jobs b{display:block;font-weight:900;font-size:1.8rem;font-variant-numeric:tabular-nums;color:var(--red)}
+#hud{position:absolute;top:.8rem;right:.8rem;display:flex;gap:.5rem}
+button{font:inherit;font-weight:900;color:var(--ink);background:var(--gold);border:0;padding:.45rem 1.1rem .5rem;min-height:46px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+button:hover{background:#ffe08a}
+button:active{transform:translate(3px,4px);box-shadow:none}
+button:focus-visible{outline:4px solid #6cc4ff;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+#hud button{background:var(--ink);color:var(--paper);font-size:1.1rem;min-height:44px}
+#hud button:hover{background:#46365a}
+#panel{background:var(--ink);min-height:10.5rem;padding:.8rem clamp(1rem,5vw,4rem) 1.1rem;cursor:pointer}
+.in{max-width:62rem;margin:auto}
+#who{margin:0;font-weight:900;font-size:1.3rem;min-height:1.75rem}
+#line{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;min-height:1.2em;text-wrap:pretty}
+#line.big{font-size:clamp(1.5rem,3.2vw,2.3rem)}
+#acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.6rem}
+#acts:empty{display:none}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;padding:clamp(4.5rem,7vw,5rem) clamp(1rem,5vw,4rem) clamp(1.2rem,4vw,3rem);background:linear-gradient(transparent 55%,rgba(36,26,46,.9))}
+h1{font-weight:900;font-size:clamp(3.4rem,13vw,10rem);line-height:.84;margin:0;color:var(--paper);text-shadow:4px 7px 0 var(--red);transform:rotate(-2deg);transform-origin:left}
+#title p{margin:auto 0 0;font-size:clamp(1.3rem,2.6vw,1.8rem);max-width:34rem}
+#start{font-size:1.7rem;padding:.6rem 1.6rem .7rem}
+#cal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(36,26,46,.55);padding:4.2rem .8rem .8rem;overflow:auto}
+#doors{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.6vw,1.1rem);width:min(100%,50rem);background:var(--red);padding:clamp(.7rem,2vw,1.4rem);box-shadow:6px 9px 0 rgba(0,0,0,.4);perspective:900px}
+.door{position:relative;padding:0;aspect-ratio:4/3;max-height:27vh;width:100%;background:#3a1420;box-shadow:inset 0 5px 0 rgba(0,0,0,.35);transform:rotate(var(--r));line-height:1.05}
+.door:hover{background:#3a1420}
+.door:disabled{opacity:1}
+.door span{position:absolute;inset:0;display:grid;place-items:center;padding:.5rem;background:var(--c);font-size:clamp(1.1rem,2.7vw,1.8rem);box-shadow:3px 4px 0 rgba(0,0,0,.3);transform-origin:left;transition:transform .5s cubic-bezier(.4,0,.2,1);backface-visibility:hidden;text-wrap:balance}
+.door:hover:not(.open) span{transform:rotateY(-22deg)}
+.door.open span{transform:rotateY(-112deg)}
+.door i{position:absolute;inset:0;display:grid;place-items:center;padding:.4rem;font-style:normal;color:var(--gold);font-size:clamp(1rem,2.3vw,1.5rem)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){#panel{min-height:14.5rem}#doors{grid-template-columns:repeat(2,1fr)}.door{max-height:19vh}#acts button{font-size:1.2rem;padding:.35rem .8rem}}
+@media (max-height:520px){#panel{min-height:7rem;padding-block:.4rem .6rem}#doors{grid-template-columns:repeat(6,1fr);width:100%}#who{float:left;margin-right:.7rem}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" role="img" aria-label="Cut-paper cartoon. The captions below tell the story."></canvas>
+  <p id="jobs" hidden>Jobs left in Britain<b>33,812,004</b></p>
+  <div id="cal" hidden><div id="doors" role="group" aria-label="Pick a day out"></div></div>
+  <div id="iris" class="shut"></div>
+  <div id="card" aria-hidden="true"><b></b><span></span></div>
+  <div id="title">
+    <h1>Dave's<br>Last Day</h1>
+    <p>A choose-your-own Christmas cartoon. Six days out, six endings, one bin. Turn the sound on.</p>
+    <button id="start">Clock off</button>
+  </div>
+  <div id="hud"><button id="pause" aria-pressed="false">Pause</button><button id="mute" aria-pressed="false">Mute</button></div>
+</main>
+<section id="panel" aria-label="Captions" hidden><div class="in">
+  <p id="who"></p><p id="line"></p><div id="acts"></div>
+  <div id="live" class="vh" aria-live="polite"></div>
+</div></section>
+<script src="lines.js"></script>
+<script src="voices.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
