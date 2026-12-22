@@ -96,14 +96,15 @@ ol.say .win b{color:#14705f}
   <h2>Teaching a computer to say "pierogi"</h2>
   <p>Speech software reads what you type, so some words have to be misspelled to come out right. Pierogi went the long way round.</p>
   <div class="sheet"><ol class="say">
-    <li><button data-p="old" aria-label="Play pjɛˈrɒɡi">Play</button><b style="font-family:system-ui,sans-serif;font-size:1.15rem">pjɛˈrɒɡi</b><span>The first set of voices, spelled out in phonetic symbols. Dave still thinks this one was best.</span></li>
+    <li><button data-p="old" aria-label="Play pjɛˈrɒɡi">Play</button><b style="font-family:system-ui,sans-serif;font-size:1.15rem">pjɛˈrɒɡi</b><span>The first set of voices, spelled out in phonetic symbols. Dave thought this one was best.</span></li>
     <li><button data-p="pyehroggy" aria-label="Play pyeh-roggy">Play</button><b>pyeh-roggy</b><span>The new voices, first try. A check of the sounds it would make showed "pie-ay-roggy".</span></li>
     <li><button data-p="peeyeroggy" aria-label="Play peeyeroggy">Play</button><b>peeyeroggy</b><span>Getting further away.</span></li>
     <li><button data-p="pierroggy" aria-label="Play pierroggy">Play</button><b>pierroggy</b><span>Close, but sounds like a dog called Roggy.</span></li>
     <li><button data-p="pyuhroggy" aria-label="Play pyuh-roggy">Play</button><b>pyuh-roggy</b><span>One of three that came out as pies.</span></li>
-    <li class="win"><button data-p="pierogi" aria-label="Play pierogi">Play</button><b>pierogi</b><span>The correct spelling, and the version in the cartoon. English style: "pier-oh-gee".</span></li>
+    <li><button data-p="pierogi" aria-label="Play pierogi">Play</button><b>pierogi</b><span>The correct spelling. A perfectly good English "pier-oh-gee", but Dave missed the old one.</span></li>
+    <li class="win"><button data-p="polish" aria-label="Play the final version">Play</button><b style="font-family:system-ui,sans-serif;font-size:1.15rem">pjɛɹˈɒɡi</b><span>The new voice, given phonetic symbols after all, for something closer to the Polish. This is the one in the cartoon.</span></li>
   </ol></div>
-  <p>All six are the pierogi lady saying the same word. The last five are one voice reading different spellings. Five more spellings were tried and rejected without being recorded.</p>
+  <p>All seven are the pierogi lady saying the same word. The last six are one voice given different instructions. Five more spellings were tried and rejected without being recorded.</p>
   <p>Others that needed help: Kraków is typed as "Krackoff", MOT as "M. O. T.", and "Ooh" was over in a fifth of a second, so it is stretched by repeating a single vibration of the voice.</p>
 </section>
 
@@ -162,10 +163,10 @@ ol.say .win b{color:#14705f}
 </section>
 </main>
 
-<script src="lines.js?v=4"></script>
-<script src="voices.js?v=4"></script>
+<script src="lines.js?v=6"></script>
+<script src="voices.js?v=6"></script>
 <script src="art.js?v=4"></script>
-<script src="audio.js?v=4"></script>
+<script src="audio.js?v=6"></script>
 <script>
 const $ = s => document.querySelector(s), el = (t, x) => { const e = document.createElement(t); if (x) e.textContent = x; return e; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
