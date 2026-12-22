@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How Dave's Last Day was made</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#241a2e;--paper:#fff7e2;--kraft:#e9dcc4;--red:#c4283a;--gold:#ffd04a;--teal:#1fc7ae}
+*{box-sizing:border-box}
+p{max-width:42rem;margin:.6rem 0}
+body{margin:0;background:var(--kraft);color:var(--ink);font:400 1.1rem/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3,button,.btn,.num,th{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1.05}
+header{background:var(--red);color:var(--paper);padding:clamp(2rem,6vw,4.5rem) 1.2rem clamp(3rem,7vw,5rem);clip-path:polygon(0 0,100% 0,100% 95%,88% 100%,74% 95%,60% 99%,45% 94%,30% 100%,14% 95%,0 99%)}
+header>*,main{max-width:62rem;margin-inline:auto}
+h1{font-size:clamp(2.8rem,9vw,6rem);margin-block:0 1rem;text-wrap:balance}
+header>h1,header>p{max-width:59.6rem;margin-inline:auto}
+header p{font-size:1.25rem;line-height:1.5}
+header p span{display:block;max-width:42rem}
+main{padding:1rem 1.2rem 5rem}
+section{margin-top:3.5rem}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 .6rem;text-wrap:balance}
+h3{font-size:1.5rem;margin:0 0 .3rem}
+.sheet{background:var(--paper);box-shadow:4px 6px 0 rgba(36,26,46,.22);padding:clamp(1rem,3vw,1.8rem);margin-top:1.3rem}
+.btn,button{display:inline-block;background:var(--gold);color:var(--ink);border:0;padding:.6rem 1.1rem .7rem;min-height:46px;font-size:1.25rem;text-decoration:none;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.btn:hover,button:hover{background:#ffe08a}
+button:active,.btn:active{transform:translate(3px,4px);box-shadow:none}
+button:focus-visible,a:focus-visible{outline:4px solid #2b4fa0;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal)}
+.bar{display:grid;grid-template-columns:minmax(8rem,15rem) 1fr;gap:.2rem 1rem;align-items:center;margin:.75rem 0}
+.bar div{display:flex;align-items:center;gap:.6rem}
+.bar i{display:block;height:1.9rem;width:calc(var(--s)/325*76%);min-width:5px;background:var(--red)}
+.bar .num{font-size:1.25rem;white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:1.3rem;padding:.3rem 1rem .5rem 0}
+td{border-top:2px solid var(--kraft);padding:.6rem 1rem .6rem 0;vertical-align:top}
+td:first-child{font-weight:700}
+canvas{display:block;width:100%;background:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+#cap{min-height:1.6em;font-weight:700;margin-top:.8rem}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.3rem}
+.frames figure{margin:0;background:var(--paper);padding:.6rem .6rem .8rem;box-shadow:4px 6px 0 rgba(36,26,46,.22)}
+.frames figcaption{padding-top:.5rem;line-height:1.4}
+ol.say{list-style:none;padding:0;margin:0}
+ol.say li{display:grid;grid-template-columns:minmax(7rem,12rem) 1fr;gap:.2rem 1rem;padding:.6rem 0;border-top:2px solid var(--kraft)}
+ol.say li:first-child{border:0}
+ol.say b{font:900 1.4rem/1.2 "Londrina Solid",Impact,sans-serif}
+ol.say .win b{color:#14705f}
+@media (max-width:560px){.bar,ol.say li{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{display:none}td{padding:.1rem 0}td:first-child{padding-top:.7rem}td+td{border:0}td:last-child{padding-bottom:.7rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>How Dave's Last Day was made</h1>
+  <p><span>Dave typed a paragraph. Claude Opus 5.6, working in Claude Code, wrote the script, cut out the art, composed the music, recorded the cast, tested it and put it online. That took 18 and a half minutes.</span></p>
+  <p><a class="btn" href="index.html">Watch it first (spoilers below)</a></p>
+</header>
+<main>
+
+<section>
+  <h2>What Dave asked for</h2>
+  <p>A cartoon about his last day coding before Christmas. Storyboard it first. Use the real plans in his calendar, but no dates. Let people choose the days out. Come home to find AI has taken everyone's jobs. Take inspiration from Weebl's Stuff and South Park. Make the audio better than the day before's attempt, which was beeps.</p>
+  <p>Moments later he added: find somewhere to host it and publish it.</p>
+</section>
+
+<section>
+  <h2>Where the 18 minutes went</h2>
+  <p>Taken from the session log, from Dave's first message to the finished page being uploaded.</p>
+  <div class="sheet" id="time"></div>
+  <p>Then came a full playthrough of the live page at normal speed, during which Dave asked for the link twice and got no answer, because Claude was busy watching the cartoon.</p>
+</section>
+
+<section>
+  <h2>From calendar to cartoon</h2>
+  <p>Every day out is a real entry in Dave's calendar. Dates, times, bookings, venues and other people were left out, which is also why the pigeon says "dates removed for security reasons".</p>
+  <div class="sheet"><table>
+    <thead><tr><th>In the calendar</th><th>In the cartoon</th></tr></thead>
+    <tbody>
+      <tr><td>Salt mine</td><td>Everything is salt, including Barry</td></tr>
+      <tr><td>Markets / wax museum?</td><td>Two separate days out, and a wax Dave whose catchphrase is "it works on my machine"</td></tr>
+      <tr><td>Mountains, funicular and hot pools</td><td>Dave becomes a broth. The pigeon is the crouton</td></tr>
+      <tr><td>Shooting: Rambo package</td><td>"Does it have any dependencies?"</td></tr>
+      <tr><td>Castle light show</td><td>It gets stuck loading and wakes the dragon</td></tr>
+      <tr><td>Steak on Christmas Day</td><td>One man, one enormous steak, one phone call</td></tr>
+      <tr><td>MOT</td><td>The car does its own and is very lenient</td></tr>
+      <tr><td>Do PAYE for this month</td><td>"Nobody works anywhere. It was very quick."</td></tr>
+      <tr><td>Put green bin out</td><td>The last job on Earth</td></tr>
+      <tr><td>Put blue bin out</td><td>The punchline</td></tr>
+    </tbody></table></div>
+</section>
+
+<section>
+  <h2>Teaching a computer to say "pierogi"</h2>
+  <p>Speech software reads what you type, so some words have to be misspelled to come out right. Pierogi went the long way round.</p>
+  <div class="sheet"><ol class="say">
+    <li><b>pjɛˈrɒɡi</b><span>For the first set of voices, spelled out in phonetic symbols.</span></li>
+    <li><b>pyeh-roggy</b><span>For the new voices, which are set up differently. A check of the sounds it would make showed "pie-ay-roggy".</span></li>
+    <li><b>pierroggy, pyerroggy, pyeroggy, peeyeroggy...</b><span>Eight more invented spellings. Three of them were pies.</span></li>
+    <li class="win"><b>pierogi</b><span>The correct spelling. It had known how to say it all along.</span></li>
+  </ol></div>
+  <p>Others that needed help: Kraków is typed as "Krackoff", MOT as "M. O. T.", and "Ooh" was over in a fifth of a second, so it is stretched by repeating a single vibration of the voice.</p>
+</section>
+
+<section>
+  <h2>The voices</h2>
+  <p>The first cast were voices built into Windows, pitched up and down. Dave's verdict was that his own character sounded "very AI". All 15 characters were recast with Kokoro, a free speech model that runs on an ordinary PC. The pigeon, the dragon and the dumpling are still heavily pitch-shifted, because they are a pigeon, a dragon and a dumpling.</p>
+  <div class="sheet">
+    <h3>Dave, before and after</h3>
+    <div class="row"><button id="old">Hear the old Dave</button><button id="new">Hear the new Dave</button></div>
+  </div>
+  <div class="sheet">
+    <h3>Meet the cast</h3>
+    <p>Mouths aren't animated by hand. The page measures how loud the voice is, many times a second, and opens the mouth to match.</p>
+    <canvas id="cast" width="1280" height="560" role="img" aria-label="The selected character, talking"></canvas>
+    <p id="cap" aria-live="polite"></p>
+    <div class="row" id="who"></div>
+  </div>
+</section>
+
+<section>
+  <h2>The songs</h2>
+  <p>The dumplings and the AI sing through a homemade vocoder. Each word is spoken on its own, its tune is thrown away, and the shape of the word is pressed onto a synthesiser playing the right note. Both songs are the same melody. The AI's version is in a minor key, slower, and about unemployment.</p>
+  <p>Everything else you hear is played live by your browser: tubas, sleigh bells, a church organ, the splashing and the sad trombone. There are no recordings of any of it.</p>
+</section>
+
+<section>
+  <h2>The art</h2>
+  <p>There are no image files. Every shape is a list of corners, cut slightly wonky with a hard shadow, then redrawn 12 times a second so it moves like stop-motion paper. These frames are being drawn by this page now.</p>
+  <div class="frames" id="frames"></div>
+</section>
+
+<section>
+  <h2>Checking it without eyes or ears</h2>
+  <p>Claude can't sit back and watch a cartoon, so it built ways to inspect one.</p>
+  <div class="sheet"><ul>
+    <li>The cartoon can play itself at high speed. Six copies ran side by side until all six endings had finished without an error.</li>
+    <li>A snapshot was taken during 129 lines of dialogue and laid out as one big contact sheet. That is how it found that Dave's Christmas steak was so large it completely hid Dave.</li>
+    <li>On very wide, short windows the scenery ran out and became static. The world now zooms to fit.</li>
+    <li>It can't hear, so it measured the volume of every tune, voice and sound effect. Whether any of it sounds good was left to Dave.</li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>In numbers</h2>
+  <div class="sheet"><table><tbody>
+    <tr><td>Spoken lines</td><td>139, plus two songs</td></tr>
+    <tr><td>Characters</td><td>15</td></tr>
+    <tr><td>Endings</td><td>6</td></tr>
+    <tr><td>One playthrough</td><td>About 5 minutes</td></tr>
+    <tr><td>Audio download</td><td>2.5 MB, the biggest file by far</td></tr>
+    <tr><td>Built with</td><td>Plain HTML, canvas and Web Audio. No frameworks or game engine</td></tr>
+    <tr><td>Hosting</td><td>GitHub Pages, free</td></tr>
+    <tr><td>Bins put out correctly</td><td>0</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:2rem"><a class="btn" href="index.html">Back to the cartoon</a></p>
+</section>
+</main>
+
+<script src="lines.js?v=4"></script>
+<script src="voices.js?v=4"></script>
+<script src="art.js?v=4"></script>
+<script src="audio.js?v=4"></script>
+<script>
+const $ = s => document.querySelector(s), el = (t, x) => { const e = document.createElement(t); if (x) e.textContent = x; return e; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+[['Research: calendar, Weebl, hosting', 152], ['Script and recording the cast', 152], ['Artwork and storyboard', 213], ['Music, effects and story code', 248], ['Testing and fixing', 325], ['Publishing', 14]].forEach(([n, s]) => {
+  const d = el('div'); d.className = 'bar'; d.style.setProperty('--s', s); const b = el('div'), v = el('span', s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min ' + (s % 60) + ' sec'); v.className = 'num'; b.append(el('i'), v); d.append(el('span', n), b); $('#time').append(d);
+});
+
+const CAST = [
+  ['dave', 'Dave', 's4', 'office', { x: 440, look: 1 }], ['ai', 'Helpful AI', 'a5', 'phone'], ['pigeon', 'Pigeon', 'k4', 'square', { x: 640, y: 660 }], ['barry', 'Barry', 's6', 'mine', {}],
+  ['dragon', 'Dragon', 'c9', 'castle', { x: 600 }], ['seller', 'Pierogi lady', 'x1', 'market', {}], ['dumpling', 'Dumpling', 'x8', 'market', { x: 700, y: 474, s: 1.4 }], ['waxdave', 'Wax Dave', 'w6', 'wax', { look: -.5 }], ['car', 'His car', 'h2', 'street', { x: 640 }]
+];
+let pick = CAST[0], ready, oldA = new Audio('old-dave.mp3'), bytes = Sound.load();
+const start = () => ready ??= (async () => { Sound.init(); await Sound.decode(await bytes); })();
+async function speak(c) {
+  pick = c; oldA.pause(); document.querySelectorAll('#who button').forEach((b, i) => b.setAttribute('aria-pressed', CAST[i] === c)); $('#cap').textContent = `${c[1]}: ${LINES[c[2]][1]}`;
+  await start(); Sound.voice(c[2]); talkTo = performance.now() + CLIPS[c[2]][1] * 1000 + 120;
+}
+let talkTo = 0, flap = 0;
+CAST.forEach(c => { const b = el('button', c[1]); b.setAttribute('aria-pressed', c === pick); b.onclick = () => speak(c); $('#who').append(b); });
+$('#cap').textContent = 'Pick someone.';
+$('#old').onclick = () => { Sound.hush(); oldA.currentTime = 0; oldA.play(); };
+$('#new').onclick = async () => { oldA.pause(); await start(); Sound.voice('o1'); };
+
+const FR = [
+  ['office', { clock: '4:59', fire: 1 }, { dave: { x: 440, look: 1 } }, '"That\'s a January fire."'],
+  ['pool', { hot: 2 }, { dave: { mood: .8 }, pigeon: {}, guide: {} }, 'Water temperature: soup.'],
+  ['castle', { show: 1 }, { dave: { x: 300, look: 1 }, pigeon: { x: 470 }, dragon: { x: 800 } }, 'The dragon was a boiler until the app came.'],
+  ['street', { taken: 1, crowd: 1, sign: 'TURKEY' }, {}, 'A protest, moments before it got distracted.']
+].map(f => { const g = el('figure'), k = el('canvas'); k.width = 480; k.height = 270; g.append(k, el('figcaption', f[3])); $('#frames').append(g); return [k.getContext('2d'), ...f]; });
+const big = $('#cast').getContext('2d'); let step = -1;
+const seen = new Set(), io = new IntersectionObserver(es => es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target))); [$('#cast'), ...FR.map(f => f[0].canvas)].forEach(k => io.observe(k));
+let drawn = 0;
+function paint(ctx, scene, p, a, m) { G.scene = scene; G.p = p; G.a = a; G.mouth = m || {}; drawFrame(ctx, ctx.canvas.width, ctx.canvas.height, 640); }
+function loop(t) {
+  requestAnimationFrame(loop); const s = Math.floor(t / 1000 * 12); if (s === step || (calm && drawn > 30 && t > talkTo)) return; step = s; drawn++; T = calm ? 3 : s / 12; boil = calm ? 0 : Math.floor(T * 4) % 3;
+  const l = Sound.loud(); flap = t < talkTo && l > 0 ? flap * .35 + l * .65 : 0; const [k, , , scene, a] = pick;
+  if (seen.has($('#cast'))) paint(big, scene, { taken: scene === 'street', curtain: 1, job: 'NARRATOR', suitcase: 0, clock: '4:52' }, k === 'ai' ? { dave: { x: 440, look: 1 } } : { [k]: { ...a } }, { [k]: flap });
+  FR.forEach(([ctx, sc, p, ac]) => { if (seen.has(ctx.canvas)) paint(ctx, sc, p, ac); });
+}
+document.fonts.load('900 40px "Londrina Solid"').finally(() => requestAnimationFrame(loop));
+</script>
+</body>
+</html>

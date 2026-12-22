@@ -19,7 +19,7 @@ const Sound = (() => {
     if (muted) master.gain.value = 0;
   }
   async function load() { // fetched before the first click, decoded after it
-    try { const r = await fetch('voices.mp3?v=2'); if (!r.ok) throw r.status; return await r.arrayBuffer(); } catch { return null; }
+    try { const r = await fetch('voices.mp3?v=4'); if (!r.ok) throw r.status; return await r.arrayBuffer(); } catch { return null; }
   }
   async function decode(bytes) { try { if (bytes) sprite = await ac.decodeAudioData(bytes); } catch { sprite = null; } }
 

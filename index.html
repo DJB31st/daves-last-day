@@ -29,14 +29,16 @@ body{background:var(--ink);color:var(--paper);font:400 1.35rem/1.35 "Londrina So
 #card span{font-size:clamp(1.3rem,3vw,2rem)}
 #jobs{position:absolute;top:.8rem;left:.8rem;margin:0;background:var(--paper);color:var(--ink);padding:.35rem .8rem .45rem;line-height:1.05;font-size:1.05rem;box-shadow:3px 4px 0 rgba(0,0,0,.35);transform:rotate(-1.5deg);pointer-events:none}
 #jobs b{display:block;font-weight:900;font-size:1.8rem;font-variant-numeric:tabular-nums;color:var(--red)}
-#hud{position:absolute;top:.8rem;right:.8rem;display:flex;gap:.5rem}
+#hud{position:absolute;top:.8rem;right:.8rem;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem}
+#how{font-weight:900;text-decoration:none;padding:.45rem 1.1rem .5rem;display:flex;align-items:center;box-shadow:3px 4px 0 rgba(0,0,0,.4)}
+#how:focus-visible{outline:4px solid #6cc4ff;outline-offset:3px}
 button{font:inherit;font-weight:900;color:var(--ink);background:var(--gold);border:0;padding:.45rem 1.1rem .5rem;min-height:46px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
 button:hover{background:#ffe08a}
 button:active{transform:translate(3px,4px);box-shadow:none}
 button:focus-visible{outline:4px solid #6cc4ff;outline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
-#hud button{background:var(--ink);color:var(--paper);font-size:1.1rem;min-height:44px}
-#hud button:hover{background:#46365a}
+#hud button,#how{background:var(--ink);color:var(--paper);font-size:1.1rem;min-height:44px}
+#hud button:hover,#how:hover{background:#46365a}
 #panel{background:var(--ink);min-height:10.5rem;padding:.8rem clamp(1rem,5vw,4rem) 1.1rem;cursor:pointer}
 .in{max-width:62rem;margin:auto}
 #who{margin:0;font-weight:900;font-size:1.3rem;min-height:1.75rem}
@@ -58,7 +60,7 @@ h1{font-weight:900;font-size:clamp(3.4rem,13vw,10rem);line-height:.84;margin:0;c
 .door.open span{transform:rotateY(-112deg)}
 .door i{position:absolute;inset:0;display:grid;place-items:center;padding:.4rem;font-style:normal;color:var(--gold);font-size:clamp(1rem,2.3vw,1.5rem)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:640px){#panel{min-height:14.5rem}#doors{grid-template-columns:repeat(2,1fr)}.door{max-height:19vh}#acts button{font-size:1.2rem;padding:.35rem .8rem}}
+@media (max-width:640px){#hud{max-width:11.5rem}#title{padding-top:8rem}#panel{min-height:14.5rem}#doors{grid-template-columns:repeat(2,1fr)}.door{max-height:19vh}#acts button{font-size:1.2rem;padding:.35rem .8rem}}
 @media (max-height:520px){#panel{min-height:7rem;padding-block:.4rem .6rem}#doors{grid-template-columns:repeat(6,1fr);width:100%}#who{float:left;margin-right:.7rem}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style>
@@ -75,16 +77,16 @@ h1{font-weight:900;font-size:clamp(3.4rem,13vw,10rem);line-height:.84;margin:0;c
     <p>A choose-your-own Christmas cartoon. Six days out, six endings, one bin. Turn the sound on.</p>
     <button id="start">Clock off</button>
   </div>
-  <div id="hud"><button id="pause" aria-pressed="false">Pause</button><button id="mute" aria-pressed="false">Mute</button></div>
+  <div id="hud"><button id="pause" aria-pressed="false">Pause</button><button id="mute" aria-pressed="false">Mute</button><a id="how" href="making.html" target="_blank" rel="noopener">How it was made</a></div>
 </main>
 <section id="panel" aria-label="Captions" hidden><div class="in">
   <p id="who"></p><p id="line"></p><div id="acts"></div>
   <div id="live" class="vh" aria-live="polite"></div>
 </div></section>
-<script src="lines.js?v=2"></script>
-<script src="voices.js?v=2"></script>
-<script src="art.js?v=2"></script>
-<script src="audio.js?v=2"></script>
-<script src="story.js?v=2"></script>
+<script src="lines.js?v=4"></script>
+<script src="voices.js?v=4"></script>
+<script src="art.js?v=4"></script>
+<script src="audio.js?v=4"></script>
+<script src="story.js?v=4"></script>
 </body>
 </html>
